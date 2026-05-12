@@ -18,9 +18,6 @@
     --gold-dim: #a08030;
     --gold-pale: #e8d8a8;
     --cream: #f5f0e8;
-    --cream-dark: #ede5d4;
-    --white: #ffffff;
-    --text-on-navy: #e8d8a8;
   }
 
   html { scroll-behavior: smooth; }
@@ -34,33 +31,27 @@
     overflow-x: hidden;
   }
 
-  /* ── TEXTURE OVERLAY ── */
   body::before {
     content: '';
     position: fixed;
     inset: 0;
-    background-image:
-      repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 2px,
-        rgba(255,255,255,0.012) 2px,
-        rgba(255,255,255,0.012) 4px
-      );
+    background-image: repeating-linear-gradient(
+      0deg, transparent, transparent 2px,
+      rgba(255,255,255,0.012) 2px, rgba(255,255,255,0.012) 4px
+    );
     pointer-events: none;
     z-index: 0;
   }
 
-  /* ── HEADER ── */
+  /* HEADER */
   header {
-    position: relative;
-    z-index: 1;
+    z-index: 100;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 1.25rem 2.5rem;
     border-bottom: 1px solid rgba(201,168,76,0.25);
-    background: rgba(17,27,51,0.9);
+    background: rgba(17,27,51,0.95);
     backdrop-filter: blur(8px);
     position: sticky;
     top: 0;
@@ -75,15 +66,21 @@
     text-decoration: none;
   }
 
-  .header-ref {
-    font-family: 'IM Fell English', serif;
-    font-style: italic;
-    font-size: 0.85rem;
-    color: rgba(201,168,76,0.6);
-    letter-spacing: 0.05em;
+  nav { display: flex; gap: 1.75rem; align-items: center; }
+
+  nav a {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.55);
+    text-decoration: none;
+    transition: color 0.2s;
   }
 
-  /* ── HERO ── */
+  nav a:hover { color: var(--gold); }
+
+  /* HERO */
   .hero {
     position: relative;
     z-index: 1;
@@ -94,29 +91,20 @@
     justify-content: center;
     text-align: center;
     padding: 5rem 2rem 4rem;
-    overflow: hidden;
   }
 
   .hero::before {
     content: '';
     position: absolute;
     inset: 0;
-    background:
-      radial-gradient(ellipse 70% 60% at 50% 40%, rgba(201,168,76,0.07) 0%, transparent 70%),
-      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(26,39,68,0.8) 0%, transparent 60%);
+    background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(201,168,76,0.07) 0%, transparent 70%);
     pointer-events: none;
   }
 
-  .seal-wrap {
-    position: relative;
-    width: 200px;
-    height: 200px;
-    margin-bottom: 2.5rem;
-  }
+  .seal-wrap { width: 200px; height: 200px; margin-bottom: 2.5rem; }
 
   .seal-wrap img {
-    width: 100%;
-    height: 100%;
+    width: 100%; height: 100%;
     object-fit: contain;
     filter: drop-shadow(0 0 32px rgba(201,168,76,0.25));
     animation: floatSeal 6s ease-in-out infinite;
@@ -130,14 +118,13 @@
   .hero-eyebrow {
     font-family: 'Cinzel', serif;
     font-size: 0.7rem;
-    font-weight: 400;
     letter-spacing: 0.28em;
     color: var(--gold-dim);
     text-transform: uppercase;
     margin-bottom: 1rem;
   }
 
-  .hero-title {
+  h1 {
     font-family: 'Cinzel', serif;
     font-size: clamp(2.2rem, 5vw, 3.8rem);
     font-weight: 600;
@@ -169,347 +156,181 @@
     text-align: left;
   }
 
-  .hero-verse cite {
-    display: block;
-    font-size: 0.82rem;
-    margin-top: 0.4rem;
-    color: rgba(201,168,76,0.45);
-  }
+  .hero-verse cite { display: block; font-size: 0.82rem; margin-top: 0.4rem; color: rgba(201,168,76,0.45); }
 
   .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    background: var(--gold);
-    color: var(--navy-dark);
-    font-family: 'Cinzel', serif;
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    text-decoration: none;
-    padding: 0.85rem 2.2rem;
-    border: none;
-    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--gold); color: var(--navy-dark);
+    font-family: 'Cinzel', serif; font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none;
+    padding: 0.85rem 2.2rem; border: none; cursor: pointer;
     transition: background 0.2s, transform 0.15s;
   }
-
-  .btn-primary:hover {
-    background: var(--gold-pale);
-    transform: translateY(-1px);
-  }
+  .btn-primary:hover { background: var(--gold-pale); transform: translateY(-1px); }
 
   .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    background: transparent;
-    color: var(--gold);
-    font-family: 'Cinzel', serif;
-    font-size: 0.8rem;
-    font-weight: 400;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    text-decoration: none;
-    padding: 0.85rem 2.2rem;
-    border: 1px solid rgba(201,168,76,0.4);
-    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: transparent; color: var(--gold);
+    font-family: 'Cinzel', serif; font-size: 0.8rem;
+    letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none;
+    padding: 0.85rem 2.2rem; border: 1px solid rgba(201,168,76,0.4); cursor: pointer;
     transition: border-color 0.2s, color 0.2s, transform 0.15s;
   }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold-pale); transform: translateY(-1px); }
 
-  .btn-secondary:hover {
-    border-color: var(--gold);
-    color: var(--gold-pale);
-    transform: translateY(-1px);
-  }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
 
-  .hero-cta {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
+  /* SHARED */
+  section { position: relative; z-index: 1; padding: 5rem 2rem; }
+  .section-inner { max-width: 900px; margin: 0 auto; }
 
-  /* ── RULE ORNAMENT ── */
-  .ornament {
-    text-align: center;
-    color: rgba(201,168,76,0.35);
-    font-size: 1.2rem;
-    letter-spacing: 0.5rem;
-    margin: 0.5rem 0;
-  }
-
-  /* ── DIVIDER ── */
   .section-divider {
-    display: flex;
-    align-items: center;
-    gap: 1.2rem;
-    max-width: 700px;
-    margin: 0 auto 3.5rem;
-    padding: 0 2rem;
+    display: flex; align-items: center; gap: 1.2rem;
+    max-width: 700px; margin: 0 auto 3.5rem;
   }
-
-  .section-divider::before,
-  .section-divider::after {
-    content: '';
-    flex: 1;
-    height: 1px;
+  .section-divider::before, .section-divider::after {
+    content: ''; flex: 1; height: 1px;
     background: linear-gradient(to right, transparent, rgba(201,168,76,0.35), transparent);
   }
-
   .section-divider span {
-    font-family: 'Cinzel', serif;
-    font-size: 0.65rem;
-    font-weight: 600;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--gold-dim);
-    white-space: nowrap;
-  }
-
-  /* ── SECTIONS ── */
-  section {
-    position: relative;
-    z-index: 1;
-    padding: 5rem 2rem;
-  }
-
-  .section-inner {
-    max-width: 900px;
-    margin: 0 auto;
+    font-family: 'Cinzel', serif; font-size: 0.65rem; font-weight: 600;
+    letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-dim); white-space: nowrap;
   }
 
   .section-heading {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(1.4rem, 3vw, 2rem);
-    font-weight: 600;
-    color: var(--gold-pale);
-    letter-spacing: 0.06em;
-    margin-bottom: 0.5rem;
-    text-align: center;
+    font-family: 'Cinzel', serif; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 600;
+    color: var(--gold-pale); letter-spacing: 0.06em; margin-bottom: 0.5rem; text-align: center;
   }
-
   .section-sub {
-    font-family: 'IM Fell English', serif;
-    font-style: italic;
-    text-align: center;
-    color: rgba(232,216,168,0.5);
-    margin-bottom: 3rem;
-    font-size: 1rem;
+    font-family: 'IM Fell English', serif; font-style: italic;
+    text-align: center; color: rgba(232,216,168,0.5); margin-bottom: 3rem; font-size: 1rem;
   }
 
-  /* ── ABOUT ── */
+  /* ABOUT */
   .about-body {
-    max-width: 660px;
-    margin: 0 auto;
-    text-align: center;
-    color: rgba(232,216,168,0.75);
-    font-size: 1rem;
-    line-height: 1.85;
+    max-width: 660px; margin: 0 auto; text-align: center;
+    color: rgba(232,216,168,0.75); font-size: 1rem; line-height: 1.85;
   }
+  .about-body p + p { margin-top: 1.2rem; }
 
-  .about-body p + p {
-    margin-top: 1.2rem;
-  }
-
-  /* ── CONTENTS ── */
-  .contents-bg {
+  /* ALT BG */
+  .alt-bg {
     background: rgba(26,39,68,0.5);
     border-top: 1px solid rgba(201,168,76,0.12);
     border-bottom: 1px solid rgba(201,168,76,0.12);
   }
 
-  .contents-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1.5rem;
-    margin-top: 1rem;
-  }
+  /* CONTENTS */
+  .contents-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
 
   .content-card {
-    background: rgba(17,27,51,0.7);
-    border: 1px solid rgba(201,168,76,0.18);
-    padding: 1.5rem 1.5rem 1.25rem;
-    position: relative;
-    transition: border-color 0.2s;
+    background: rgba(17,27,51,0.7); border: 1px solid rgba(201,168,76,0.18);
+    padding: 1.5rem 1.5rem 1.25rem; transition: border-color 0.2s;
   }
-
-  .content-card:hover {
-    border-color: rgba(201,168,76,0.4);
-  }
-
+  .content-card:hover { border-color: rgba(201,168,76,0.4); }
   .content-card-type {
-    font-family: 'Cinzel', serif;
-    font-size: 0.6rem;
-    font-weight: 600;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--gold-dim);
-    margin-bottom: 0.5rem;
+    font-family: 'Cinzel', serif; font-size: 0.6rem; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 0.5rem;
   }
-
   .content-card-title {
-    font-family: 'Cinzel', serif;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--gold-pale);
-    line-height: 1.3;
-    margin-bottom: 0.6rem;
+    font-family: 'Cinzel', serif; font-size: 0.95rem; font-weight: 600;
+    color: var(--gold-pale); line-height: 1.3; margin-bottom: 0.6rem;
   }
-
-  .content-card-desc {
-    font-size: 0.85rem;
-    color: rgba(232,216,168,0.55);
-    line-height: 1.6;
-  }
-
+  .content-card-desc { font-size: 0.85rem; color: rgba(232,216,168,0.55); line-height: 1.6; }
   .content-card-badge {
-    display: inline-block;
-    margin-top: 0.8rem;
-    font-family: 'Cinzel', serif;
-    font-size: 0.58rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    padding: 0.25rem 0.6rem;
-    border: 1px solid rgba(201,168,76,0.3);
-    color: var(--gold-dim);
+    display: inline-block; margin-top: 0.8rem;
+    font-family: 'Cinzel', serif; font-size: 0.58rem; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 0.25rem 0.6rem; border: 1px solid rgba(201,168,76,0.3); color: var(--gold-dim);
   }
+  .badge-primary { border-color: rgba(201,168,76,0.6); color: var(--gold); }
 
-  .badge-primary {
-    border-color: rgba(201,168,76,0.6);
-    color: var(--gold);
-  }
-
-  /* ── FEATURES ── */
-  .features-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-    margin-top: 0.5rem;
-  }
-
-  .feature {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-  }
-
+  /* FEATURES */
+  .features-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+  .feature { display: flex; flex-direction: column; gap: 0.6rem; }
   .feature-icon {
-    width: 36px;
-    height: 36px;
-    border: 1px solid rgba(201,168,76,0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--gold);
-    margin-bottom: 0.25rem;
+    width: 36px; height: 36px; border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center; color: var(--gold); margin-bottom: 0.25rem;
+  }
+  .feature-icon svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .feature-title { font-family: 'Cinzel', serif; font-size: 0.85rem; font-weight: 600; color: var(--gold-pale); letter-spacing: 0.06em; }
+  .feature-desc { font-size: 0.88rem; color: rgba(232,216,168,0.6); line-height: 1.65; }
+
+  /* THE SEAL */
+  .seal-section-inner { max-width: 780px; margin: 0 auto; }
+
+  .seal-intro {
+    font-family: 'IM Fell English', serif; font-style: italic; font-size: 1.05rem;
+    color: rgba(232,216,168,0.7); line-height: 1.85; text-align: center;
+    max-width: 620px; margin: 0 auto 3.5rem;
   }
 
-  .feature-icon svg {
-    width: 18px;
-    height: 18px;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  .seal-layout {
+    display: grid; grid-template-columns: 200px 1fr;
+    gap: 3rem; align-items: start; margin-bottom: 3rem;
   }
 
-  .feature-title {
-    font-family: 'Cinzel', serif;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--gold-pale);
-    letter-spacing: 0.06em;
+  .seal-image-col { position: sticky; top: 6rem; text-align: center; }
+  .seal-image-col img {
+    width: 180px; height: 180px; object-fit: contain;
+    filter: drop-shadow(0 0 20px rgba(201,168,76,0.2));
   }
 
-  .feature-desc {
-    font-size: 0.88rem;
-    color: rgba(232,216,168,0.6);
-    line-height: 1.65;
+  .seal-entries { display: flex; flex-direction: column; gap: 2rem; }
+
+  .seal-entry {
+    padding-left: 1.25rem; border-left: 2px solid rgba(201,168,76,0.3); transition: border-color 0.2s;
+  }
+  .seal-entry:hover { border-color: var(--gold-dim); }
+
+  .seal-entry-heading {
+    font-family: 'Cinzel', serif; font-size: 0.9rem; font-weight: 600;
+    letter-spacing: 0.08em; color: var(--gold); margin-bottom: 0.6rem;
+  }
+  .seal-entry-body { font-size: 0.9rem; color: rgba(232,216,168,0.7); line-height: 1.85; }
+  .seal-entry-body p + p { margin-top: 0.9rem; }
+
+  .seal-footer-verse {
+    text-align: center; padding-top: 2.5rem;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    font-family: 'IM Fell English', serif; font-style: italic;
+    color: rgba(201,168,76,0.45); font-size: 0.92rem; line-height: 1.7; letter-spacing: 0.04em;
   }
 
-  /* ── ESV NOTE ── */
+  /* ESV NOTE */
   .esv-note {
-    background: rgba(201,168,76,0.06);
-    border: 1px solid rgba(201,168,76,0.2);
-    border-left: 3px solid var(--gold-dim);
-    padding: 1.5rem 1.75rem;
-    max-width: 660px;
-    margin: 0 auto;
-    font-size: 0.88rem;
-    color: rgba(232,216,168,0.65);
-    line-height: 1.75;
+    background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.2);
+    border-left: 3px solid var(--gold-dim); padding: 1.5rem 1.75rem;
+    max-width: 660px; margin: 0 auto; font-size: 0.88rem;
+    color: rgba(232,216,168,0.65); line-height: 1.75;
   }
+  .esv-note strong { font-weight: 700; color: var(--gold); }
 
-  .esv-note strong {
-    font-weight: 700;
-    color: var(--gold);
-  }
-
-  /* ── FOOTER ── */
+  /* FOOTER */
   footer {
-    position: relative;
-    z-index: 1;
-    background: rgba(10,17,38,0.95);
-    border-top: 1px solid rgba(201,168,76,0.15);
-    padding: 3rem 2rem;
-    text-align: center;
+    position: relative; z-index: 1;
+    background: rgba(10,17,38,0.95); border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 3rem 2rem; text-align: center;
   }
+  .footer-seal { width: 52px; height: 52px; object-fit: contain; opacity: 0.45; margin-bottom: 1.2rem; }
+  .footer-wordmark { font-family: 'Cinzel', serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.15em; color: var(--gold-dim); margin-bottom: 0.4rem; }
+  .footer-sub { font-family: 'IM Fell English', serif; font-style: italic; font-size: 0.8rem; color: rgba(201,168,76,0.35); margin-bottom: 1.5rem; }
+  .footer-esv { font-size: 0.72rem; color: rgba(232,216,168,0.3); line-height: 1.6; max-width: 580px; margin: 0 auto; }
 
-  .footer-seal {
-    width: 52px;
-    height: 52px;
-    object-fit: contain;
-    opacity: 0.45;
-    margin-bottom: 1.2rem;
-  }
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
 
-  .footer-wordmark {
-    font-family: 'Cinzel', serif;
-    font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    color: var(--gold-dim);
-    margin-bottom: 0.4rem;
-  }
-
-  .footer-sub {
-    font-family: 'IM Fell English', serif;
-    font-style: italic;
-    font-size: 0.8rem;
-    color: rgba(201,168,76,0.35);
-    margin-bottom: 1.5rem;
-  }
-
-  .footer-esv {
-    font-size: 0.72rem;
-    color: rgba(232,216,168,0.3);
-    line-height: 1.6;
-    max-width: 580px;
-    margin: 0 auto;
-  }
-
-  /* ── SCROLL REVEAL ── */
-  .reveal {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-
-  .reveal.visible {
-    opacity: 1;
-    transform: none;
-  }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 600px) {
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
     header { padding: 1rem 1.25rem; }
-    .header-ref { display: none; }
+    nav { display: none; }
     .hero { padding: 4rem 1.25rem 3rem; }
     .seal-wrap { width: 150px; height: 150px; }
     section { padding: 3.5rem 1.25rem; }
+    .seal-layout { grid-template-columns: 1fr; }
+    .seal-image-col { position: static; margin-bottom: 1rem; }
+    .seal-image-col img { width: 130px; height: 130px; }
   }
 </style>
 </head>
@@ -517,16 +338,21 @@
 
 <header>
   <a href="#" class="header-wordmark">Form of Sound Words</a>
-  <span class="header-ref">2 Timothy 1:13</span>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#contents">Contents</a>
+    <a href="#seal">The Seal</a>
+    <a href="#features">Features</a>
+  </nav>
 </header>
 
 <!-- HERO -->
 <section class="hero">
   <div class="seal-wrap">
-    <img src="logo1000.webp" alt="Form of Sound Words seal — cross and anchor, 2 Timothy 1:13">
+    <img src="logo-1000.webp" alt="Form of Sound Words seal — cross and anchor, 2 Timothy 1:13">
   </div>
   <p class="hero-eyebrow">A Free Android App</p>
-  <h1 class="hero-title">Form of Sound Words</h1>
+  <h1>Form of Sound Words</h1>
   <p class="hero-subtitle">Confessional documents for Reformed Baptist churches</p>
   <blockquote class="hero-verse">
     Follow the pattern of the sound words that you have heard from me, in the faith and love that are in Christ Jesus.
@@ -548,63 +374,57 @@
     <h2 class="section-heading">A Reference for the Confessional Church</h2>
     <p class="section-sub">Built for members, inquirers, and students of Reformed theology</p>
     <div class="about-body reveal">
-      <p>Form of Sound Words is a free Android application providing clean, readable access to the historic confessions and creeds of the Reformed and Baptist traditions. Every article, chapter, and paragraph is presented with its Scripture prooftexts, tappable inline so that the text and its biblical foundation are never more than a touch apart.</p>
+      <p>Form of Sound Words is a free Android application providing clean, readable access to the historic confessions and creeds of the Reformed and Baptist traditions. Every article, chapter, and paragraph is presented with its Scripture prooftexts — tappable inline so that the text and its biblical foundation are never more than a touch apart.</p>
       <p>The app contains no advertising, no subscriptions, and no accounts. All confessional content is stored locally on your device. Scripture reference text is retrieved live from the ESV API.</p>
       <p>It is offered freely to the church, in the hope that it serves as a small aid to confessional formation, catechesis, and the regular study of the standards that define Reformed Baptist faith and practice.</p>
+      <p>An iOS version for iPhone and iPad is planned following the completion of the Android release.</p>
     </div>
   </div>
 </section>
 
 <!-- CONTENTS -->
-<section id="contents" class="contents-bg">
+<section id="contents" class="alt-bg">
   <div class="section-inner">
     <div class="section-divider"><span>Contents</span></div>
     <h2 class="section-heading">What's in the App</h2>
     <p class="section-sub">Growing over time as development continues</p>
     <div class="contents-grid">
-
       <div class="content-card reveal">
         <div class="content-card-type">Confession</div>
         <div class="content-card-title">Second London Baptist Confession of Faith</div>
         <div class="content-card-desc">The 1689 LBCF, chapter by chapter with inline Scripture prooftexts. The primary document of the app.</div>
         <span class="content-card-badge badge-primary">In Development</span>
       </div>
-
       <div class="content-card reveal">
         <div class="content-card-type">Confession</div>
         <div class="content-card-title">First London Baptist Confession of Faith</div>
         <div class="content-card-desc">The 1644 confession of the Particular Baptists, an important predecessor to the 1689.</div>
         <span class="content-card-badge">Planned</span>
       </div>
-
       <div class="content-card reveal">
         <div class="content-card-type">Creed</div>
         <div class="content-card-title">Nicene Creed</div>
         <div class="content-card-desc">The ecumenical creed of the universal church, affirmed by all orthodox Christians.</div>
         <span class="content-card-badge badge-primary">Available</span>
       </div>
-
       <div class="content-card reveal">
         <div class="content-card-type">Creed</div>
         <div class="content-card-title">Apostles' Creed</div>
         <div class="content-card-desc">The ancient baptismal creed summarizing the core articles of Christian faith.</div>
         <span class="content-card-badge">Planned</span>
       </div>
-
       <div class="content-card reveal">
         <div class="content-card-type">Creed</div>
         <div class="content-card-title">Athanasian Creed</div>
         <div class="content-card-desc">The detailed Trinitarian statement defending orthodox Christology and the doctrine of the Trinity.</div>
         <span class="content-card-badge">Planned</span>
       </div>
-
       <div class="content-card reveal">
         <div class="content-card-type">Catechism</div>
         <div class="content-card-title">Baptist Catechism</div>
         <div class="content-card-desc">Keach's catechism, adapted from the Westminster Shorter Catechism for Particular Baptist use.</div>
         <span class="content-card-badge">Planned</span>
       </div>
-
     </div>
   </div>
 </section>
@@ -616,61 +436,114 @@
     <h2 class="section-heading">Designed for Serious Study</h2>
     <p class="section-sub">Everything needed, nothing that isn't</p>
     <div class="features-list">
-
       <div class="feature reveal">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-        </div>
+        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
         <div class="feature-title">Inline Scripture References</div>
         <div class="feature-desc">Tap any reference marker within a confession paragraph to see the full verse text — KJV and ESV — without leaving the page.</div>
       </div>
-
       <div class="feature reveal">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-        </div>
+        <div class="feature-icon"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
         <div class="feature-title">Fully Offline Content</div>
         <div class="feature-desc">All confessional and creedal text is stored locally. No internet connection required to read the documents themselves.</div>
       </div>
-
       <div class="feature reveal">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-        </div>
+        <div class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
         <div class="feature-title">No Accounts, No Ads</div>
         <div class="feature-desc">No login, no tracking, no advertising. The app exists solely to put these documents in your hands.</div>
       </div>
-
       <div class="feature reveal">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        </div>
+        <div class="feature-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
         <div class="feature-title">ESV Scripture Text</div>
         <div class="feature-desc">Scripture prooftexts are displayed using the English Standard Version, retrieved live via the ESV API with proper attribution.</div>
       </div>
-
       <div class="feature reveal">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-        </div>
+        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
         <div class="feature-title">Paragraph-Level Navigation</div>
         <div class="feature-desc">Each confession chapter is broken into numbered paragraphs, making it easy to navigate to and study a specific article.</div>
       </div>
-
       <div class="feature reveal">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg>
-        </div>
+        <div class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg></div>
         <div class="feature-title">Free &amp; Open Source</div>
-        <div class="feature-desc">Form of Sound Words is freely available and developed openly on GitHub for the benefit of the church.</div>
+        <div class="feature-desc">Form of Sound Words is freely available and developed openly on GitHub for the benefit of the church. An iOS release for iPhone and iPad is planned following the Android version.</div>
       </div>
+    </div>
+  </div>
+</section>
 
+<!-- THE SEAL -->
+<section id="seal" class="alt-bg">
+  <div class="seal-section-inner">
+    <div class="section-divider"><span>The Seal</span></div>
+    <h2 class="section-heading">Symbolism &amp; History</h2>
+    <p class="seal-intro">The seal of The Form of Sound Words draws on one of the oldest and most theologically rich symbols in Christian history. Each element carries meaning that has been recognized and used by the church for nearly two millennia.</p>
+
+    <div class="seal-layout">
+      <div class="seal-image-col reveal">
+        <img src="logo-1000.webp" alt="The Form of Sound Words seal">
+      </div>
+      <div class="seal-entries">
+
+        <div class="seal-entry reveal">
+          <div class="seal-entry-heading">The Cross-Anchor</div>
+          <div class="seal-entry-body">
+            <p>The anchor is among the oldest symbols in Christian history, predating the widespread use of the cross as a public Christian symbol. In the Roman world where Christians faced persecution, the anchor served as a covert expression of faith — its form naturally concealing the shape of the cross within it. Early Christians used it precisely because it encoded the gospel in plain sight while remaining inconspicuous to hostile observers.</p>
+            <p>The theological foundation is Hebrews 6:18–19, where the writer describes the hope set before believers as "an anchor of the soul, both sure and steadfast, and which entereth into that within the veil." The anchor of Christian hope is not merely steadfast — it is secured beyond the veil, fixed to Christ himself in the heavenly sanctuary. It holds not because of the strength of the one who casts it, but because of where it is anchored.</p>
+            <p>The cross-anchor form in this seal makes the hidden cross explicit. This layered reading is intentional and historically authentic. The cross is primary. The anchor is the consequence of the cross — hope secured, souls held fast, doctrine fixed.</p>
+            <p>Archaeological evidence of the anchor symbol appears in the Roman catacombs as early as the 1st and 2nd centuries AD, making it one of the earliest attested Christian symbols in existence.</p>
+          </div>
+        </div>
+
+        <div class="seal-entry reveal">
+          <div class="seal-entry-heading">The Rope</div>
+          <div class="seal-entry-body">
+            <p>The rope looping from the crossbar carries its own significance. In maritime use an anchor without a rope is useless — the rope is what connects the vessel to the anchor's hold. Theologically the rope speaks to the means by which souls are connected to the anchor of their hope — the Word of God, the confession of faith, the form of sound words itself.</p>
+            <p>The rope in this seal is not decorative. It is the chain of transmission — the passing of received doctrine from generation to generation, Paul to Timothy, pastor to congregation, confession to church.</p>
+          </div>
+        </div>
+
+        <div class="seal-entry reveal">
+          <div class="seal-entry-heading">The Rope Border Ring</div>
+          <div class="seal-entry-body">
+            <p>The outer rope border encircling the entire seal reinforces the theme of binding and holding. It marks a boundary — these are the words held fast within, the standards received and confessed. What is inside the rope is what is confessed. The border is not a wall of exclusion but a definition of what is treasured.</p>
+          </div>
+        </div>
+
+        <div class="seal-entry reveal">
+          <div class="seal-entry-heading">The Text Ring</div>
+          <div class="seal-entry-body">
+            <p><em>The Form of Sound Words</em> running across the top arc names the seal's purpose directly. These are not merely words — they are a received form, a pattern of doctrine given to be held, guarded, and transmitted. Paul's charge to Timothy in 2 Timothy 1:13 is not merely to remember good teaching but to hold fast to its form — its shape, its structure, its confessional expression.</p>
+            <p><em>2 Timothy 1:13</em> at the base grounds everything in Scripture. The confession is not self-authorizing. It derives its authority from the Word it summarizes and to which it constantly points.</p>
+          </div>
+        </div>
+
+        <div class="seal-entry reveal">
+          <div class="seal-entry-heading">The Colors</div>
+          <div class="seal-entry-body">
+            <p><strong style="color: var(--gold-pale);">Deep Navy</strong> — the color of depth, steadiness, and authority. In heraldic tradition blue represents truth and loyalty. The navy field of the seal suggests the depths in which the anchor is set — immovable, below the surface turbulence of any era.</p>
+            <p><strong style="color: var(--gold-pale);">Aged Gold</strong> — in heraldic tradition gold represents honor, generosity, and wisdom. The gold of the seal marks everything it touches as precious and worth preserving — the cross, the anchor, the words, the rope. These are not cheap things. They are worth holding fast.</p>
+          </div>
+        </div>
+
+        <div class="seal-entry reveal">
+          <div class="seal-entry-heading">Historical Precedent in Reformed Tradition</div>
+          <div class="seal-entry-body">
+            <p>The anchor symbol has appeared in Reformed and Protestant contexts throughout church history. It was used by early Reformed printers as a colophon — Aldus Manutius, the great Renaissance printer whose press produced some of the most important humanist and eventually Reformed texts, used an anchor and dolphin as his famous printer's device, with the motto <em>festina lente</em> — make haste slowly.</p>
+            <p>The image of the anchor as a symbol of steady, careful, faithful transmission of received truth runs through the entire tradition of Reformed publishing and confessional Christianity.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="seal-footer-verse reveal">
+      "An anchor of the soul, both sure and steadfast"<br>
+      <span style="font-size: 0.8rem; letter-spacing: 0.1em;">— Hebrews 6:19</span>
     </div>
   </div>
 </section>
 
 <!-- ESV NOTE -->
-<section style="padding-top: 1rem; padding-bottom: 5rem;">
+<section style="padding-top: 2rem; padding-bottom: 5rem;">
   <div class="section-inner">
     <div class="esv-note reveal">
       <strong>Regarding the ESV:</strong> Scripture quotations within the app are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved. ESV text is retrieved live via the ESV API and is not stored locally beyond the permitted limits of the API guidelines.
@@ -680,16 +553,13 @@
 
 <!-- FOOTER -->
 <footer>
-  <img src="logo1000.webp" alt="" class="footer-seal">
+  <img src="logo-1000.webp" alt="" class="footer-seal">
   <div class="footer-wordmark">Form of Sound Words</div>
   <div class="footer-sub">2 Timothy 1:13</div>
-  <p class="footer-esv">
-    Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.
-  </p>
+  <p class="footer-esv">Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.</p>
 </footer>
 
 <script>
-  const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry, i) => {
       if (entry.isIntersecting) {
@@ -697,8 +567,8 @@
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
-  reveals.forEach(el => observer.observe(el));
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
 </body>
 </html>
